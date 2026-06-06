@@ -1,0 +1,74 @@
+[
+{
+  "model": "guestbook.guestbook",
+  "pk": 1,
+  "fields": {
+    "autor_name": "нурик",
+    "autor_email": "nur@gmail.com",
+    "text": "здраствуйте",
+    "created_at": "2026-06-06T08:04:28.405Z",
+    "updated_at": "2026-06-06T08:04:28.405Z",
+    "status": "blocked"
+  }
+},
+{
+  "model": "guestbook.guestbook",
+  "pk": 2,
+  "fields": {
+    "autor_name": "сезим",
+    "autor_email": "sezim@gmail.com",
+    "text": "привет",
+    "created_at": "2026-06-06T08:05:29.977Z",
+    "updated_at": "2026-06-06T08:05:29.977Z",
+    "status": "blocked"
+  }
+},
+{
+  "model": "guestbook.guestbook",
+  "pk": 3,
+  "fields": {
+    "autor_name": "nurjigit",
+    "autor_email": "nurjigit@gmail.com",
+    "text": "hello",
+    "created_at": "2026-06-06T08:06:00.731Z",
+    "updated_at": "2026-06-06T08:06:00.731Z",
+    "status": "active"
+  }
+},
+{
+  "model": "guestbook.guestbook",
+  "pk": 4,
+  "fields": {
+    "autor_name": "bakyt",
+    "autor_email": "bakyt@gmail.com",
+    "text": "hi",
+    "created_at": "2026-06-06T08:06:25.154Z",
+    "updated_at": "2026-06-06T08:06:25.154Z",
+    "status": "active"
+  }
+},
+{
+  "model": "guestbook.guestbook",
+  "pk": 5,
+  "fields": {
+    "autor_name": "Akylai",
+    "autor_email": "akylai@gmail.com",
+    "text": "salam",
+    "created_at": "2026-06-06T08:07:04.807Z",
+    "updated_at": "2026-06-06T08:07:04.807Z",
+    "status": "active"
+  }
+},
+{
+  "model": "guestbook.guestbook",
+  "pk": 6,
+  "fields": {
+    "autor_name": "yky",
+    "autor_email": "yky@gmail.com",
+    "text": "salam_aleikum",
+    "created_at": "2026-06-06T08:07:50.430Z",
+    "updated_at": "2026-06-06T08:07:50.430Z",
+    "status": "active"
+  }
+}
+]
