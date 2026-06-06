@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block nav %}
+<a class="nav-link" href="/guestbook/create/">Добавить новую запись</a>
+{% endblock %}
+{% block content %}
+<div class="border rounded-3 my-4 p-3">
+    <h5>Гостевая книга</h5>
+    <p class="text-danger mt-2">{{ error }}</p>
+</div>
+<div class="row row-cols-md-3 g-4">
+    {% for guestbook in guestbooks %}
+    <div class="col">
+        <div class="card border-secondary h-100 mb-3">
+            <div class="card-header d-flex justify-content-between">
+                <h5 class="card-title">{{ guestbook.autor_name }} ({{ guestbook.autor_email }})</h5>
+            </div>
+            <div class="card-body text-secondary">
+                <p class="card-text">{{ guestbook.text }}</p>
+                <div>
+                    <a href="{% url 'guestbook_update' guestbook.pk %}" class="btn btn-outline-warning btn-sm">
+                        <i class="fa-solid fa-folder-plus"></i>
+                    </a>
+                    <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="modal"
+                            data-bs-target="#deleteModal{{ guestbook.pk }}">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+        <div class="modal fade" id="deleteModal{{ guestbook.pk }}" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5">Удаление записи</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Введите email автора для подтверждения удаления:</p>
+                        <form action="{% url 'guestbook_delete' guestbook.pk %}" method="POST"
+                              id="delete-form-{{ guestbook.pk }}">
+                            {% csrf_token %}
+                            <input type="email" name="email" class="form-control" placeholder="Email">
+                            {% if error and error_pk == guestbook.pk %}
+                            <p class="text-danger mt-2">{{ error }}</p>
+                            {% endif %}
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                        <button type="submit" form="delete-form-{{ guestbook.pk }}" class="btn btn-danger">Удалить
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>Нет записей</p>
+    {% endfor %}
+</div>
+{% endblock %}
